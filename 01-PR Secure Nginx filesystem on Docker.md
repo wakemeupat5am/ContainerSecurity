@@ -5,7 +5,8 @@ cd ~/docker-security-labs/nginx-lab
 
 nano html/index.html
 ```
-![[Linux/Container Security/Assets/04.png]]
+![Photo](Assets/04.png)
+
 ## Starting Docker container
 ```bash
 docker run -d --name nginx-lab -p 127.0.0.1:7070:80 --mount type=bind,src="$PWD/html",dst=/usr/share/nginx,readonly nginx:alpine
@@ -31,7 +32,8 @@ docker exec nginx-lab nginx -T 2>&1 | grep -E 'pid |user |temp_path|error_log|ac
 # Проверка режима корневой системы
 docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' nginx-lab
 ```
-![[Linux/Container Security/Assets/05.png]]
+![Photo](Assets/05.png)
+
 ## Filesystem analysis
 ```bash
 # Runtime data 

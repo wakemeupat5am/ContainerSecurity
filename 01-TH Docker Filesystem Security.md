@@ -11,7 +11,7 @@ ls -l /proc/self/ns/
 echo "===== CONTAINER ====="
 docker exec security-lab ls -l /proc/self/ns/
 ```
-![[Linux/Container Security/Assets/01.png]]
+![Photo](Assets/01.png)
 
 | Namespace | Host       | Container  | Отдельный Namespace? |
 | --------- | ---------- | ---------- | -------------------- |
@@ -46,7 +46,8 @@ docker run --name mount-labs-rw -d \
   --mount type=bind,src="$LAB_DIR",dst=/data \
   alpine:3.22 sleep 3600
 ```
-![[Linux/Container Security/Assets/02.png]]
+![Photo](Assets/02.png)
+
 ## Why this matters?
 Представьте что к контейнеру у подключена директория с конфигурационными файлами production-приложения. Однако DevOps-инженер по невнимательности не указал `readonly`.
 ```yml
@@ -71,7 +72,8 @@ docker volume ls
 docker volume create security-lab-data
 docker volume inspect security-lab-data
 ```
-![[Linux/Container Security/Assets/03.png]]
+![Photo](Assets/03.png)
+
 ```bash
 # Записали в volume заметку
 docker run --rm \

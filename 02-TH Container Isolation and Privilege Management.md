@@ -9,7 +9,8 @@ docker run --rm -it \
 chown 1000 /root/test01.txt
 # chown: /root/test01.txt: Operation not permitted
 ```
-![[Linux/Container Security/Assets/08.png]]
+![Photo](Assets/08.png)
+
 ## Linux Capabilities
 ```bash
 # Standart container

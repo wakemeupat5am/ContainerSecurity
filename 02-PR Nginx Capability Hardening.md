@@ -12,7 +12,8 @@ docker logs nginx-drop-all
 
 docker inspect -f '{{.State.ExitCode}}' nginx-drop-all
 ```
-![[Linux/Container Security/Assets/09.png]]
+![Photo](Assets/09.png)
+
 ```bash
 # Конкретно попытка системного вызова chown, передача прав на 101 юзера
 chown("/var/cache/nginx/client_temp", 101, /* group */);
@@ -31,7 +32,8 @@ docker run -d \
   
 docker logs nginx-cap-v2
 ```
-![[Linux/Container Security/Assets/10.png]]
+![Photo](Assets/10.png)
+
 ```bash
 # Вышла ошибка что worker не может set group id на юзера 101, поэтому запускаем через:
 docker run -d \
@@ -41,7 +43,8 @@ docker run -d \
   --cap-add=SETGID \
   nginx:alpine
 ```
-![[Linux/Container Security/Assets/11.png]]
+![Photo](Assets/11.png)
+
 ```bash
 # Теперь он хочет setuid
 docker run -d \
@@ -52,7 +55,8 @@ docker run -d \
   --cap-add=SETUID \
   nginx:alpine
 ```
-![[Linux/Container Security/Assets/12.png]]
+![Photo](Assets/12.png)
+
 ##### Total CAPs restriced:
 
 | Capability           | Baseline | Hardened V4 |
@@ -72,7 +76,9 @@ docker run -d \
 | CAP_AUDIT_WRITE      | ✅        | ❌           |
 | CAP_SETFCAP          | ✅        | ❌           |
 | **Total**            | **14**   | **3**       |
-![[Linux/Container Security/Assets/13.png]]
+
+![Photo](Assets/13.png)
+
 ### Test 01 — проверяем процессы
 ```bash
 docker top nginx-cap-v4 -eo pid,user,comm
@@ -101,7 +107,8 @@ docker exec nginx-cap-v4 cat /proc/sys/net/ipv4/ip_unprivileged_port_start
 
 # Nginx работает полностью судя по изображению внизу и может свободно слушать 80 
 ```
-![[Linux/Container Security/Assets/14.png]]
+![Photo](Assets/14.png)
+
 ## Nginx graceful shutdown
 ```bash
 # Проверка на то что Nginx полностью правильно отключится, обработав последние задачи
@@ -110,7 +117,8 @@ docker inspect -f '{{.Config.StopSignal}}' nginx-cap-v4
 time docker stop -t 15 nginx-cap-v4
 docker logs --tail 25 nginx-cap-v4
 ```
-![[Linux/Container Security/Assets/15.png]]
+![Photo](Assets/15.png)
+
 ## Nginx Configuration Reload
 ```bash
 docker start nginx-cap-v4

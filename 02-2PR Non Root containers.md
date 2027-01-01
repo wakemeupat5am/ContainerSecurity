@@ -8,7 +8,8 @@ docker run -d --name nginx-cap-v5 --user 101:101 --cap-drop=ALL nginx:alpine
 # Проверяем логи ошибок
 docker logs nginx-cap-v5
 ```
-![[Linux/Container Security/Assets/17.png]]
+![Photo](Assets/17.png)
+
 ```bash
 # По ошибке nginx попытался создать директорию внутри /var/cache/nginx который на прошлых работах я переносил в --tmpfs, но не смог так как его владелец root
 
@@ -18,7 +19,8 @@ docker run --rm --user 101:101 --cap-drop=ALL \
     ls -ldn /var /var/cache /var/cache/nginx /run
   '
 ```
-![[Linux/Container Security/Assets/18.png]]
+![Photo](Assets/18.png)
+
 ## Fixing and trying again
 ```bash
 ## Добавлены 2 tmpfs у которых владелец nginx(101) и только у него имеются все права

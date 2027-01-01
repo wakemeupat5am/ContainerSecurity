@@ -4,7 +4,8 @@ cd ~/docker-security-labs/nginx-lab
 ls -la
 # Проверяем что все на месте
 ```
-![[Linux/Container Security/Assets/29.png]]
+![Photo](Assets/20.png)
+
 ```bash
 # Команда огромная, потому что она вообще всё охватывает по харденингу из прошлых лабов, в принципе тут ничего сложного, если читали то что было до
 
@@ -19,7 +20,8 @@ docker run -d \
   -p 127.0.0.1:7070:80 \
   nginx:alpine # ну и главный образ
 ```
-![[Linux/Container Security/Assets/21.png]]
+![Photo](Assets/21.png)
+
 ```bash
 # Ну вот и все, вроде всё запустилось, осталось только последние проверки
 
@@ -47,7 +49,8 @@ curl -i http://127.0.0.1:7070
 echo "===== 8. FILESYSTEM CHANGES ====="
 docker diff nginx-hardened-v7
 ```
-![[Linux/Container Security/Assets/22.png]]
+![Photo](Assets/22.png)
+
 ```bash
 # Контейнер доступен и работает
 ```

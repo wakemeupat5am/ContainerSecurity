@@ -3,7 +3,8 @@
 docker start nginx-hardened-v7 >/dev/null && 
 docker exec nginx-hardened-v7 cat /proc/1/uid_map
 ```
-![[Linux/Container Security/Assets/23.png]]
+![Photo](Assets/23.png)
+
 ```bash
 
 ```
